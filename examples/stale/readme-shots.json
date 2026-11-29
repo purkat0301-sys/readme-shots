@@ -1,0 +1,6 @@
+{
+  "shots": [
+    {"output": "old.svg", "command": ["python", "examples/demo_tool.py"], "cwd": "../..",
+     "show": "python demo_tool.py", "title": "demo-lint"}
+  ]
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="422" height="194" viewBox="0 0 422 194" role="img" aria-label="Terminal screenshot: python demo_tool.py">
+<metadata>readme-shots 0.1.0; output-sha256=e19ef9464e5d6ff5; command=python demo_tool.py</metadata>
+<rect width="422" height="194" rx="10" fill="#1e1e2e" stroke="#3a3a4d"/>
+<path d="M0 38 V10 a10 10 0 0 1 10 -10 H412 a10 10 0 0 1 10 10 V38 Z" fill="#2b2b3c"/>
+<circle cx="20" cy="19" r="6" fill="#ff5f56"/>
+<circle cx="40" cy="19" r="6" fill="#ffbd2e"/>
+<circle cx="60" cy="19" r="6" fill="#27c93f"/>
+<text x="211.0" y="24" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="13" fill="#9aa0b5">demo-lint</text>
+<text x="18" y="70" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" xml:space="preserve" style="white-space:pre" textLength="176.4" lengthAdjust="spacing"><tspan fill="#7ee787" font-weight="bold">$ </tspan><tspan fill="#d8dee9" font-weight="bold">python demo_tool.py</tspan></text>
+<text x="18" y="90" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" xml:space="preserve" style="white-space:pre" fill="#d8dee9" textLength="277.2" lengthAdjust="spacing"><tspan fill="#d8dee9" font-weight="bold">demo-lint 1.4.0</tspan><tspan fill="#d8dee9">  checking 3 files</tspan></text>
+<text x="18" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" xml:space="preserve" style="white-space:pre" fill="#d8dee9" textLength="176.4" lengthAdjust="spacing"><tspan fill="#a6e3a1">  ok</tspan><tspan fill="#d8dee9">       src/app.py</tspan></text>
+<text x="18" y="130" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" xml:space="preserve" style="white-space:pre" fill="#d8dee9" textLength="344.4" lengthAdjust="spacing"><tspan fill="#f9e2af">warning</tspan><tspan fill="#d8dee9">  src/db.py:12  unused import 'os'</tspan></text>
+<text x="18" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" xml:space="preserve" style="white-space:pre" fill="#d8dee9" textLength="386.4" lengthAdjust="spacing"><tspan fill="#f38ba8">error</tspan><tspan fill="#d8dee9">    src/api.py:48  undefined name 'token'</tspan></text>
+<text x="18" y="170" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace" font-size="14" xml:space="preserve" style="white-space:pre" fill="#d8dee9" textLength="268.8" lengthAdjust="spacing"><tspan fill="#d8dee9" opacity="0.65">1 error, 1 warning, 1 file clean</tspan></text>
+</svg>
