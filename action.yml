@@ -1,0 +1,35 @@
+name: readme-shots check
+description: Fail the job when a README terminal screenshot no longer matches what its command prints.
+branding:
+  icon: image
+  color: green
+inputs:
+  config:
+    description: Path to readme-shots.json, relative to the repository root.
+    default: readme-shots.json
+  diff:
+    description: Print a text diff for each screenshot whose output changed ("true" or "false").
+    default: "true"
+  python:
+    description: >-
+      Python interpreter to install readme-shots into. Commands written as "python" in the
+      config run with this interpreter, so use the one that has your project installed.
+    default: python
+runs:
+  using: composite
+  steps:
+    - name: Install readme-shots from this action's checkout
+      shell: bash
+      env:
+        RS_PYTHON: ${{ inputs.python }}
+      run: '"$RS_PYTHON" -m pip install --disable-pip-version-check --quiet "$GITHUB_ACTION_PATH"'
+    - name: Check screenshots
+      shell: bash
+      env:
+        RS_PYTHON: ${{ inputs.python }}
+        RS_CONFIG: ${{ inputs.config }}
+        RS_DIFF: ${{ inputs.diff }}
+      run: |
+        args=(check "$RS_CONFIG")
+        if [ "$RS_DIFF" = "true" ]; then args+=(--diff); fi
+        "$RS_PYTHON" -m readme_shots "${args[@]}"

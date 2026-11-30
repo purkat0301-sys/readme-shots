@@ -4,7 +4,7 @@
      "title": "what your README shows"},
     {"output": "docs/check-ok.svg", "command": ["readme-shots", "check", "examples/readme-shots.json"],
      "title": "CI: screenshots match"},
-    {"output": "docs/check-stale.svg", "command": ["readme-shots", "check", "examples/stale/readme-shots.json"],
+    {"output": "docs/check-stale.svg", "command": ["readme-shots", "check", "--diff", "examples/stale/readme-shots.json"],
      "title": "CI: a screenshot has drifted", "expect_exit": 1}
   ]
 }

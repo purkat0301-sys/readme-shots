@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "readme-shots"
-version = "0.1.0"
+version = "0.2.0"
 description = "Turn real command output into an SVG screenshot for your README, and fail CI when the screenshot no longer matches the command."
 readme = "README.md"
 license = { file = "LICENSE" }

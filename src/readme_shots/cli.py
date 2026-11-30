@@ -40,6 +40,8 @@ def build_parser() -> argparse.ArgumentParser:
                       ("check", "fail if any SVG no longer matches what its command prints")):
         c = sub.add_parser(name, help=hlp)
         c.add_argument("config", nargs="?", default=DEFAULT_CONFIG)
+        if name == "check":
+            c.add_argument("--diff", action="store_true", help="print a text diff for every screenshot whose output changed")
     return p
 
 
@@ -74,7 +76,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
         bad = 0
         for shot in shots:
-            status, detail = check_shot(shot, base)
+            status, detail = check_shot(shot, base, diff=args.diff)
             if status == "ok":
                 print(f"ok     {shot.output}")
             else:

@@ -59,18 +59,35 @@ When everything matches:
 
 <img src="docs/check-ok.svg" alt="readme-shots check printing ok for each screenshot" width="620">
 
-When a command prints something new:
+When a command prints something new, `--diff` shows exactly which lines changed:
 
 <img src="docs/check-stale.svg" alt="readme-shots check reporting a stale screenshot" width="720">
 
 <sub>Both images above are made by readme-shots itself; this repo's own CI runs `readme-shots check`.</sub>
 
-Add one step to your workflow:
+Add the action to your workflow (after installing your project, so its commands can run):
 
 ```yaml
-- run: pip install git+https://github.com/purkat0301-sys/readme-shots
-- run: readme-shots check
+- uses: actions/setup-python@v5
+  with: { python-version: "3.12" }
+- uses: purkat0301-sys/readme-shots@<commit SHA or release tag>
+  with:
+    config: readme-shots.json   # default
+    diff: "true"                # print what changed (default)
 ```
+
+Or as plain steps: `pip install git+https://github.com/purkat0301-sys/readme-shots` then `readme-shots check --diff`.
+
+### pre-commit
+
+```yaml
+- repo: https://github.com/purkat0301-sys/readme-shots
+  rev: <commit SHA or release tag>
+  hooks:
+    - id: readme-shots-check
+```
+
+The hook runs in pre-commit's own virtualenv. If your shots run your own Python package, use a `repo: local` hook with `language: system` and `entry: readme-shots check --diff` instead.
 
 ## Commands
 
@@ -80,6 +97,7 @@ Add one step to your workflow:
 | `readme-shots render -o OUT.svg --show "cmd" [--file F]` | Draw text you already have (stdin or a file) |
 | `readme-shots build [config]` | Rewrite every shot in `readme-shots.json` |
 | `readme-shots check [config]` | Re-run, compare, exit `1` when stale. Says whether the *output* changed or only the renderer |
+| `readme-shots check --diff [config]` | Same, plus a line-by-line text diff of what the command prints now vs. the picture in the repo |
 
 Options for `run` and config keys: `title`, `cols` (wrap width, default 100), `max_lines` (default 40, with a "... more lines" note), `theme` (`dark` or `light`), `color` (asks the command for colour with `FORCE_COLOR`), `cwd`, `env`, `show` (text after the prompt), `expect_exit` (a failing command can be the point of the shot), `timeout`, `shell`, and `normalize` (regex rules for timings and ids).
 
