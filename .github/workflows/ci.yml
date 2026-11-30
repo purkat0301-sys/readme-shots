@@ -23,3 +23,24 @@ jobs:
       - run: python -m pytest -q
       - name: README screenshots still match what the commands print
         run: readme-shots check
+
+  action:
+    # Uses this repo's own action.yml the way a user's workflow would.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: up-to-date screenshots pass
+        uses: ./
+        with:
+          config: readme-shots.json
+      - name: a stale screenshot fails
+        id: stale
+        continue-on-error: true
+        uses: ./
+        with:
+          config: examples/stale/readme-shots.json
+      - name: the stale check really failed
+        run: test "${{ steps.stale.outcome }}" = failure

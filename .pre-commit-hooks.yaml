@@ -1,0 +1,17 @@
+# Hook for https://pre-commit.com. In your .pre-commit-config.yaml:
+#
+#   - repo: https://github.com/purkat0301-sys/readme-shots
+#     rev: <commit SHA or release tag>
+#     hooks:
+#       - id: readme-shots-check
+#
+# The hook runs in its own virtualenv: "python" in your config means that
+# interpreter, so shots that import your own package need a `language: system`
+# local hook instead (see the README).
+- id: readme-shots-check
+  name: readme-shots check
+  description: Fail when a README terminal screenshot no longer matches its command.
+  entry: readme-shots check --diff
+  language: python
+  pass_filenames: false
+  always_run: true

@@ -13,6 +13,7 @@ from pathlib import Path
 
 from .ansi import strip
 from .svg import digest, render, stored_digest
+from .textdiff import svg_diff
 
 
 class ShotError(Exception):
@@ -125,8 +126,11 @@ def write_shot(shot: Shot, base: Path) -> Path:
     return out
 
 
-def check_shot(shot: Shot, base: Path) -> tuple[str, str]:
-    """Return (status, detail): ok | missing | stale-output | stale-renderer."""
+def check_shot(shot: Shot, base: Path, diff: bool = False) -> tuple[str, str]:
+    """Return (status, detail): ok | missing | stale-output | stale-renderer.
+
+    With diff=True a stale-output detail ends with a unified diff of the visible text.
+    """
     out = base / shot.output
     if not out.exists():
         return "missing", f"{shot.output} does not exist"
@@ -135,5 +139,9 @@ def check_shot(shot: Shot, base: Path) -> tuple[str, str]:
     if current == svg:
         return "ok", ""
     if stored_digest(current) != stored_digest(svg):
-        return "stale-output", f"{shot.output}: the command prints something different now"
+        detail = f"{shot.output}: the command prints something different now"
+        if diff:
+            text = svg_diff(current, svg, shot.output)
+            detail += "\n" + (text or "(no visible text change; only colour or style differs)")
+        return "stale-output", detail
     return "stale-renderer", f"{shot.output}: same output, but rendered by a different readme-shots version"

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="431" height="114" viewBox="0 0 431 114" role="img" aria-label="Terminal screenshot: readme-shots check examples/readme-shots.json">
-<metadata>readme-shots 0.1.0; output-sha256=85537beffd3d570e; command=readme-shots check examples/readme-shots.json</metadata>
+<metadata>readme-shots 0.2.0; output-sha256=85537beffd3d570e; command=readme-shots check examples/readme-shots.json</metadata>
 <rect width="431" height="114" rx="10" fill="#1e1e2e" stroke="#3a3a4d"/>
 <path d="M0 38 V10 a10 10 0 0 1 10 -10 H421 a10 10 0 0 1 10 10 V38 Z" fill="#2b2b3c"/>
 <circle cx="20" cy="19" r="6" fill="#ff5f56"/>

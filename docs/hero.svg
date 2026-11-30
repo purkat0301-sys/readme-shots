@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="422" height="194" viewBox="0 0 422 194" role="img" aria-label="Terminal screenshot: python demo_tool.py">
-<metadata>readme-shots 0.1.0; output-sha256=e19ef9464e5d6ff5; command=python demo_tool.py</metadata>
+<metadata>readme-shots 0.2.0; output-sha256=e19ef9464e5d6ff5; command=python demo_tool.py</metadata>
 <rect width="422" height="194" rx="10" fill="#1e1e2e" stroke="#3a3a4d"/>
 <path d="M0 38 V10 a10 10 0 0 1 10 -10 H412 a10 10 0 0 1 10 10 V38 Z" fill="#2b2b3c"/>
 <circle cx="20" cy="19" r="6" fill="#ff5f56"/>

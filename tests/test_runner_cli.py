@@ -135,3 +135,31 @@ def test_render_subcommand_reads_stdin_and_file(tmp_path, monkeypatch):
 def test_shipped_screenshots_are_up_to_date():
     root = Path(__file__).resolve().parents[1]
     assert main(["check", str(root / "readme-shots.json")]) == 0
+
+
+def test_check_diff_prints_changed_lines(tmp_path, capsys):
+    cfg = write_cfg(tmp_path, [shot(code="print('same');print('old line')")])
+    main(["build", str(cfg)])
+    write_cfg(tmp_path, [shot(code="print('same');print('new line')")])
+    assert main(["check", "--diff", str(cfg)]) == 1
+    out = capsys.readouterr().out
+    assert "-old line" in out and "+new line" in out
+    assert "-same" not in out and "+same" not in out
+    assert main(["check", str(cfg)]) == 1
+    assert "-old line" not in capsys.readouterr().out  # diff only when asked
+
+
+def test_check_diff_style_only_change(tmp_path, capsys):
+    cfg = write_cfg(tmp_path, [shot(code="print('x')")])
+    main(["build", str(cfg)])
+    write_cfg(tmp_path, [shot(code="print('\\x1b[31mx\\x1b[0m')")])
+    assert main(["check", "--diff", str(cfg)]) == 1
+    assert "only colour or style" in capsys.readouterr().out
+
+
+def test_action_and_hook_files_point_at_real_commands():
+    root = Path(__file__).resolve().parents[1]
+    action = (root / "action.yml").read_text(encoding="utf-8")
+    assert "using: composite" in action and "-m readme_shots" in action and "--diff" in action
+    hook = (root / ".pre-commit-hooks.yaml").read_text(encoding="utf-8")
+    assert "- id: readme-shots-check" in hook and "entry: readme-shots check" in hook

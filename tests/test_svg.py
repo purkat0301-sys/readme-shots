@@ -71,3 +71,12 @@ def test_underline_italic_dim_attributes():
 def test_unknown_theme_raises():
     with pytest.raises(KeyError):
         render("x", "c", theme="nope")
+
+
+def test_svg_lines_round_trip_keeps_blank_lines_and_skips_title():
+    from readme_shots.textdiff import svg_diff, svg_lines
+
+    svg = render("first\n\n<b> & third\n", "tool --flag", title="my title")
+    assert svg_lines(svg) == ["$ tool --flag", "first", "", "<b> & third"]
+    assert svg_diff(svg, svg) == ""
+    assert svg_lines("not xml") == []
